@@ -15,8 +15,8 @@ model: sonnet
 network:
   allowed: [defaults, github, node, "github.community"]
 imports:
-  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@eeefdd5c0a594d59ae86a09437b2de9bb57618a3
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@eeefdd5c0a594d59ae86a09437b2de9bb57618a3
+  - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@d7199e90be24b7d4c69cf7b846a7134fe4f782e7
+  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@d7199e90be24b7d4c69cf7b846a7134fe4f782e7
 ---
 
 # Documentation Continuous Improvement
