@@ -1,6 +1,38 @@
-Last Updated: 2026-11-30 20:10:18 UTC
+Last Updated: 2026-12-11 18:13:24 UTC
 
 # Changelog
+<a name="v2026.12.10-beta.0"></a>
+
+## [v2026.12.10-beta.0](https://github.com/carlkidcrypto/os-specific-runner/compare/v2026.11.30-beta.0...v2026.12.10-beta.0) (2026-12-11)
+
+### Changes
+
+#### Bug Fixes
+
+- fix(security): resolve npm Dependabot alerts via overrides (cross-spawn, glob, minimatch) ([#377](https://github.com/carlkidcrypto/os-specific-runner/issues/377))
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.11.30-beta.0 ([#361](https://github.com/carlkidcrypto/os-specific-runner/issues/361))
+
+#### Maintenance
+
+- chore(release): bump version to 2026.12.10-beta.0 ([#380](https://github.com/carlkidcrypto/os-specific-runner/issues/380))
+- chore(ci): bump carlkidcrypto/shared-workflows to f63a49428469 ([#381](https://github.com/carlkidcrypto/os-specific-runner/issues/381))
+- chore(deps-dev): bump [@babel](https://github.com/babel)/preset-env from 8.1.4 to 8.1.5 ([#382](https://github.com/carlkidcrypto/os-specific-runner/issues/382))
+- chore(deps): bump cross-spawn ([#371](https://github.com/carlkidcrypto/os-specific-runner/issues/371))
+- chore(deps-dev): bump [@babel](https://github.com/babel)/core from 8.1.3 to 8.1.5 ([#370](https://github.com/carlkidcrypto/os-specific-runner/issues/370))
+- chore(ci): bump carlkidcrypto/shared-workflows to 1ab790be0b61 ([#376](https://github.com/carlkidcrypto/os-specific-runner/issues/376))
+- chore(deps-dev): bump [@babel](https://github.com/babel)/preset-env from 8.0.7 to 8.1.4 ([#369](https://github.com/carlkidcrypto/os-specific-runner/issues/369))
+- chore(aw): run gh aw upgrade and recompile lock files ([#365](https://github.com/carlkidcrypto/os-specific-runner/issues/365))
+- chore(ci): bump carlkidcrypto/shared-workflows pin to ccb67b7 ([#363](https://github.com/carlkidcrypto/os-specific-runner/issues/363))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#360](https://github.com/carlkidcrypto/os-specific-runner/issues/360))
+
+---
+
 <a name="v2026.11.30-beta.0"></a>
 
 ## [v2026.11.30-beta.0](https://github.com/carlkidcrypto/os-specific-runner/compare/v2.5.0...v2026.11.30-beta.0) (2026-11-30)
