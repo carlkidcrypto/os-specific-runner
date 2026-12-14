@@ -8,11 +8,10 @@ The `release_tools/` directory provides release utilities for `os-specific-runne
 
 ## Available Tools
 
-### `bump_version.sh` (or `release.sh`)
+### `release.sh`
 
 Atomically bumps version strings across package metadata, package locks, and Sphinx documentation.
 
-- **Aliases**: `release_tools/release.sh` is a symlink to `bump_version.sh`.
 - **Validation**: Supports Semantic Versioning and SemVer-compliant Calendar Versioning (CalSemVer, e.g. `2026.11.3` for stable releases, `2026.11.3-0` for pre-releases without leading zeroes).
 - **Auto-detection**: Automatically extracts the current version from `package.json` if omitted.
 - **Safety checks**:
@@ -25,16 +24,16 @@ Atomically bumps version strings across package metadata, package locks, and Sph
 
 ```bash
 # Preview changes without modifying files
-./release_tools/bump_version.sh --dry-run 2026.11.3-0
+./release_tools/release.sh --dry-run 2026.11.3-0
 
 # Bump version and automatically verify tests, bundle build, and docs (-W)
-./release_tools/bump_version.sh --verify 2026.11.3-0
+./release_tools/release.sh --verify 2026.11.3-0
 
 # Bump version directly
-./release_tools/bump_version.sh 2026.11.3-0
+./release_tools/release.sh 2026.11.3-0
 
 # Specify old version explicitly (if needed)
-./release_tools/bump_version.sh 2026.11.3-0 2.5.0
+./release_tools/release.sh 2026.11.3-0 2.5.0
 ```
 
 ### Options
@@ -49,7 +48,7 @@ Atomically bumps version strings across package metadata, package locks, and Sph
 
 ## Managed File Touchpoints
 
-When running `bump_version.sh` in `os-specific-runner`, the following files are synchronized:
+When running `release.sh` in `os-specific-runner`, the following files are synchronized:
 
 1. `package.json` &mdash; Node.js package version (`"version": "<VER>"`)
 2. `package-lock.json` &mdash; npm lockfile dependency & package root version
@@ -74,7 +73,7 @@ The following files are intentionally excluded from version bump scripts:
    ```
 2. **Execute version bump with verification**:
    ```bash
-   ./release_tools/bump_version.sh --verify 2.5.0
+   ./release_tools/release.sh --verify 2.5.0
    ```
 3. **Inspect the git status and diff**:
    ```bash
