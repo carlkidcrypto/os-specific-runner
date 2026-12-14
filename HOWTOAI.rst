@@ -3,6 +3,12 @@ How to Use AI with os-specific-runner
 
 *A practical guide for contributing to os-specific-runner using AI coding assistants*
 
+.. note::
+
+   For where ecosystem agents, shared skills, and reusable workflows live, see
+   `.github/README.md <.github/README.md>`_. For Copilot instructions, see
+   `.github/copilot-instructions.md <.github/copilot-instructions.md>`_.
+
 ``os-specific-runner`` is a focused, single-purpose GitHub Action written in JavaScript
 (ES modules, Node.js 24). AI tools can meaningfully accelerate contributions, but every
 contributor is responsible for understanding and owning the code they submit. Whether you
