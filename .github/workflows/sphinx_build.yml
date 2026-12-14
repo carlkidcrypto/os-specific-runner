@@ -21,7 +21,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@ecdb36b050d7b41636d2ff9dd9d8fdf0329f2f11
+    uses: carlkidcrypto/shared-workflows/.github/workflows/reusable_sphinx_build.yml@8547acd05c15c5727e663fb842576fc190030684
     with:
       landing-dir: 'sphinx_docs_build/landing'
       extra-requirements-file: 'sphinx_docs_build/landing/requirements.txt'
@@ -95,37 +95,9 @@ jobs:
           cp -r "/tmp/html_${VERSION}/" "${{ github.workspace }}/docs/html_${VERSION}/"
 
       - name: Update landing page version list
-        run: |
-          python3 - <<'EOF'
-          import re, pathlib
-
-          docs_dir = pathlib.Path("docs")
-
-          # Collect all versioned dirs, newest first
-          versions = sorted(
-              [d.name for d in docs_dir.iterdir()
-               if d.is_dir() and d.name.startswith("html_v")],
-              reverse=True
-          )
-
-          # Build RST list entries
-          rst_items = ["* `Latest Alpha/Beta Version <./html/index.html>`_"]
-          for v in versions:
-              ver = v.replace("html_", "")  # e.g. "v2.3.0"
-              rst_items.append(f"* `{ver} <./{v}/index.html>`_")
-          versions_rst = "\n".join(rst_items)
-
-          index_rst = pathlib.Path("sphinx_docs_build/landing/source/index.rst")
-          content = index_rst.read_text()
-          content = re.sub(
-              r'\.\. VERSION_LIST_START\n.*?\.\. VERSION_LIST_END',
-              f'.. VERSION_LIST_START\n\n{versions_rst}\n\n.. VERSION_LIST_END',
-              content,
-              flags=re.DOTALL,
-          )
-          index_rst.write_text(content)
-          print("Updated landing/source/index.rst with versions:", versions)
-          EOF
+        uses: carlkidcrypto/shared-workflows/actions/update-versioned-docs@8547acd05c15c5727e663fb842576fc190030684
+        with:
+          latest-label: 'Latest Alpha/Beta Version'
 
       - name: Build landing page with updated version list
         run: |
