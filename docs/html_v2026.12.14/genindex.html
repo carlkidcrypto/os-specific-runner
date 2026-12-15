@@ -2,13 +2,11 @@
 <html class="no-js" lang="en" data-content_root="./">
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Software Requirements" href="software_requirements.html"><link rel="prev" title="index.js" href="index_js.html">
-        <link rel="canonical" href="https://carlkidcrypto.github.io/os-specific-runner/html/lib_js.html">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
+        <link rel="canonical" href="https://carlkidcrypto.github.io/os-specific-runner/html/genindex.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>lib.js - os-specific-runner v2026.12.10-beta.0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 --><title>Index - os-specific-runner v2026.12.14 documentation</title>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     
@@ -162,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">os-specific-runner v2026.12.10-beta.0 documentation</div></a>
+      <a href="index.html"><div class="brand">os-specific-runner v2026.12.14 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -173,7 +171,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
         <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
@@ -183,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">os-specific-runner v2026.12.10-beta.0 documentation</span>
+  <span class="sidebar-brand-text">os-specific-runner v2026.12.14 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -192,9 +190,9 @@
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <p class="caption" role="heading"><span class="caption-text">API Reference:</span></p>
-<ul class="current">
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="index_js.html">index.js</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">lib.js</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lib_js.html">lib.js</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Specifications:</span></p>
 <ul>
@@ -218,13 +216,7 @@
           <span>Back to top</span>
         </a>
         <div class="content-icon-container">
-          <div class="view-this-page">
-  <a class="muted-link" href="_sources/lib_js.rst.txt" title="View this page">
-    <svg><use href="#svg-eye"></use></svg>
-    <span class="visually-hidden">View this page</span>
-  </a>
-</div>
-<div class="theme-toggle-container theme-toggle-content">
+          <div class="theme-toggle-container theme-toggle-content">
             <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
               <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
               <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
@@ -232,104 +224,62 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
             <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="lib-js">
-<h1>lib.js<a class="headerlink" href="#lib-js" title="Link to this heading">¶</a></h1>
-<p>Utility functions and constants used by the <code class="docutils literal notranslate"><span class="pre">os-specific-runner</span></code> action.</p>
-<section id="functions">
-<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
-<dl class="js function">
-<dt class="sig sig-object js" id="formatShell">
-<span class="sig-name descname"><span class="n"><span class="pre">formatShell</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">template</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#formatShell" title="Link to this definition">¶</a></dt>
-<dd><p>Replaces {0}, {1}, … placeholders in a shell template with the provided args.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Arguments<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>template</strong> (<em>string</em>) – A shell command template containing <cite>{0}</cite>, <cite>{1}</cite>, … placeholders.</p></li>
-<li><p><strong>args</strong> (<em>string</em>) – Replacement values; <cite>args[i]</cite> replaces <cite>{i}</cite>. Missing args produce an empty string.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>string</strong> – The template with all placeholders substituted.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="js function">
-<dt class="sig sig-object js" id="getTempWorkingDir">
-<span class="sig-name descname"><span class="n"><span class="pre">getTempWorkingDir</span></span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">working_directory</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#getTempWorkingDir" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the absolute temp working directory for the given working_directory input.
-Uses os.tmpdir() so it works cross-platform (Linux, macOS, Windows).</p>
-<ul class="simple">
-<li><p>When <cite>working_directory</cite> is an empty string, returns
-<cite>&lt;tmpdir&gt;/carlkidcrypto/os-specific-runner</cite> (the action’s own scratch space).</p></li>
-<li><p>When <cite>working_directory</cite> is non-empty, returns <cite>&lt;tmpdir&gt;/&lt;working_directory&gt;</cite>,
-allowing callers to scope temp files to a named subdirectory.</p></li>
-</ul>
-<dl class="field-list simple">
-<dt class="field-odd">Arguments<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>working_directory</strong> (<em>string</em>) – The <cite>working_directory</cite> action input value.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>string</strong> – Absolute path to the temp working directory.</p>
-</dd>
-</dl>
-</dd></dl>
-
+          
+<section class="genindex-section">
+  <h1 id="index">Index</h1>
+  <div class="genindex-jumpbox"><a href="#B"><strong>B</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a></div>
 </section>
-<section id="constants">
-<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">¶</a></h2>
-<dl class="js attribute">
-<dt class="sig sig-object js" id="fileExtensions">
-<span class="sig-name descname"><span class="n"><span class="pre">fileExtensions</span></span></span><a class="headerlink" href="#fileExtensions" title="Link to this definition">¶</a></dt>
-<dd><p><strong>type:</strong> Object.&lt;string, string&gt;</p>
-<p>Maps shell name to the file extension required for the temporary script file.
-Shells not listed here (e.g. <cite>bash</cite>, <cite>sh</cite>, <cite>zsh</cite>) do not require a specific
-extension, so they are omitted and the extension defaults to <cite>‘’</cite>.</p>
-</dd></dl>
-
-<dl class="js attribute">
-<dt class="sig sig-object js" id="builtInShells">
-<span class="sig-name descname"><span class="n"><span class="pre">builtInShells</span></span></span><a class="headerlink" href="#builtInShells" title="Link to this definition">¶</a></dt>
-<dd><p><strong>type:</strong> Object.&lt;string, string&gt;</p>
-<p>Maps built-in shell names to their command templates.
-The placeholder <cite>{0}</cite> is replaced with the path to the temporary script file.</p>
-</dd></dl>
-
+<section id="B" class="genindex-section">
+  <h2>B</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="index_js.html#body">body() (built-in function)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="lib_js.html#builtInShells">builtInShells (None attribute)</a>
+</li>
+    </ul></td>
+  </tr></table>
 </section>
+
+<section id="F" class="genindex-section">
+  <h2>F</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="lib_js.html#fileExtensions">fileExtensions (None attribute)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="lib_js.html#formatShell">formatShell() (built-in function)</a>
+</li>
+    </ul></td>
+  </tr></table>
 </section>
+
+<section id="G" class="genindex-section">
+  <h2>G</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="lib_js.html#getTempWorkingDir">getTempWorkingDir() (built-in function)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
 
         </article>
       </div>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="software_requirements.html">
-              <div class="page-info">
-                <div class="context">
-                  <span>Next</span>
-                </div>
-                <div class="title">Software Requirements</div>
-              </div>
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-            </a>
-          <a class="prev-page" href="index_js.html">
-              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-              <div class="page-info">
-                <div class="context">
-                  <span>Previous</span>
-                </div>
-                
-                <div class="title">index.js</div>
-                
-              </div>
-            </a>
+          
+          
         </div>
         <div class="bottom-of-page">
           <div class="left-details">
@@ -348,41 +298,13 @@ The placeholder <cite>{0}</cite> is replaced with the path to the temporary scri
         
       </footer>
     </div>
-    <aside class="toc-drawer">
+    <aside class="toc-drawer no-toc">
       
-      
-      <div class="toc-sticky toc-scroll">
-        <div class="toc-title-container">
-          <span class="toc-title">
-            On this page
-          </span>
-        </div>
-        <div class="toc-tree-container">
-          <div class="toc-tree">
-            <ul>
-<li><a class="reference internal" href="#">lib.js</a><ul>
-<li><a class="reference internal" href="#functions">Functions</a><ul>
-<li><a class="reference internal" href="#formatShell"><code class="docutils literal notranslate"><span class="pre">formatShell()</span></code></a></li>
-<li><a class="reference internal" href="#getTempWorkingDir"><code class="docutils literal notranslate"><span class="pre">getTempWorkingDir()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#constants">Constants</a><ul>
-<li><a class="reference internal" href="#fileExtensions"><code class="docutils literal notranslate"><span class="pre">fileExtensions</span></code></a></li>
-<li><a class="reference internal" href="#builtInShells"><code class="docutils literal notranslate"><span class="pre">builtInShells</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
-          </div>
-        </div>
-      </div>
       
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=c2f44fc8"></script>
+</div><script src="_static/documentation_options.js?v=1430e136"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
