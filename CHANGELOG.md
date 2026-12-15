@@ -1,6 +1,30 @@
-Last Updated: 2026-12-11 18:13:24 UTC
+Last Updated: 2026-12-15 02:48:10 UTC
 
 # Changelog
+<a name="v2026.12.14"></a>
+
+## [v2026.12.14](https://github.com/carlkidcrypto/os-specific-runner/compare/v2026.12.10-beta.0...v2026.12.14) (2026-12-14)
+
+### Changes
+
+#### Documentation Updates
+
+- docs: add versioned documentation for v2026.12.10-beta.0 ([#384](https://github.com/carlkidcrypto/os-specific-runner/issues/384))
+
+#### Maintenance
+
+- chore(release): bump version to 2026.12.14 ([#395](https://github.com/carlkidcrypto/os-specific-runner/issues/395))
+- chore(ci): bump shared-workflows SHA to a4fd4c8 and remove duplicated fetch_codecov_report.py ([#394](https://github.com/carlkidcrypto/os-specific-runner/issues/394))
+- chore(ci): bump shared-workflows SHA, enable validate-repo-configs, and slim gh-aw workflows ([#393](https://github.com/carlkidcrypto/os-specific-runner/issues/393))
+- chore: prune drifted local agents and replace release.sh with thin wrapper ([#392](https://github.com/carlkidcrypto/os-specific-runner/issues/392))
+- chore(ci): bump carlkidcrypto/shared-workflows to ecdb36b050d7 ([#389](https://github.com/carlkidcrypto/os-specific-runner/issues/389))
+
+#### Updates & Improvements
+
+- [changelog] Update CHANGELOG.md ([#383](https://github.com/carlkidcrypto/os-specific-runner/issues/383))
+
+---
+
 <a name="v2026.12.10-beta.0"></a>
 
 ## [v2026.12.10-beta.0](https://github.com/carlkidcrypto/os-specific-runner/compare/v2026.11.30-beta.0...v2026.12.10-beta.0) (2026-12-11)
