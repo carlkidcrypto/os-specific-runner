@@ -4,36 +4,39 @@ Standardized automation and validation utilities for managing releases, version 
 
 ## Overview
 
-The `release_tools/` directory provides release utilities for `os-specific-runner` following the unified `carlkidcrypto` ecosystem standard.
+The `release_tools/` directory delegates version bumping to the unified `carlkidcrypto/shared-workflows` engine (`scripts/bump_version.py`) via a thin local shim (`release.sh`) configured by `release_tools/release_config.json`.
 
 ## Available Tools
 
 ### `release.sh`
 
-Atomically bumps version strings across package metadata, package locks, and Sphinx documentation.
+Thin consumer shim (`shared-workflows/scripts/bump_version_shim.sh`, pinned to `a4fd4c862d701ebca58944ad31ec99267c5dcda1`) that delegates version bumps to `shared-workflows/scripts/bump_version.py` using `release_tools/release_config.json`.
 
-- **Validation**: Supports Semantic Versioning and SemVer-compliant Calendar Versioning (CalSemVer, e.g. `2026.11.3` for stable releases, `2026.11.3-0` for pre-releases without leading zeroes).
-- **Auto-detection**: Automatically extracts the current version from `package.json` if omitted.
+- **Validation**: Supports SemVer-compliant Calendar Versioning (CalSemVer, e.g. `2026.12.15` for stable releases, `2026.12.15-beta.0` for pre-releases without leading zeroes) and Semantic Versioning.
+- **Auto-detection**: Automatically extracts the current version from `package.json` (`version_source` in `release_config.json`).
 - **Safety checks**:
-  - Ensures required target files contain the expected current version before making edits.
-  - Updates version strings and `v`-prefixed tags across documentation and README.
-  - Checks after replacement that no stale references to the old version remain in tracked active files.
-  - Leaves historical files (e.g. `CHANGELOG.md`), dependency caches, and build dists intact.
+  - Updates version strings and `v`-prefixed tags across `package.json`, `package-lock.json`, `README.rst`, `sphinx_docs_build/source/conf.py`, and other tracked non-excluded files.
+  - Leaves historical files (e.g. `CHANGELOG.md`), dependency caches, test fixtures (`tests/**`), and build dists intact.
+  - Runs `black --check sphinx_docs_build/source/conf.py` and configured `verify_commands` (`npm test -- --silent`, `npm run build`) when `--verify` is passed.
+
+### `release_config.json`
+
+Repository-specific configuration consumed by `bump_version.py` (`version_source`, `excludes`, `semver_files`, `extra_files`, and `verify_commands`).
 
 ### Command-Line Usage
 
 ```bash
 # Preview changes without modifying files
-./release_tools/release.sh --dry-run 2026.11.3-0
+./release_tools/release.sh --dry-run 2026.12.15
 
-# Bump version and automatically verify tests, bundle build, and docs (-W)
-./release_tools/release.sh --verify 2026.11.3-0
+# Bump version and automatically verify tests and bundle build
+./release_tools/release.sh --verify 2026.12.15
 
 # Bump version directly
-./release_tools/release.sh 2026.11.3-0
+./release_tools/release.sh 2026.12.15
 
-# Specify old version explicitly (if needed)
-./release_tools/release.sh 2026.11.3-0 2.5.0
+# Emit machine-readable JSON output
+./release_tools/release.sh --dry-run --json 2026.12.15
 ```
 
 ### Options
@@ -41,7 +44,8 @@ Atomically bumps version strings across package metadata, package locks, and Sph
 | Flag | Long Option | Description |
 | :--- | :--- | :--- |
 | `-n` | `--dry-run` | Shows files that would be modified without writing changes. |
-| `-v` | `--verify` | Runs Jest tests, `@vercel/ncc` production build, and Sphinx doc build with `-W` (zero warnings). |
+| `-v` | `--verify` | Runs `black --check` on `conf.py`, Jest tests, and `@vercel/ncc` production build. |
+| | `--json` | Emits machine-readable JSON output. |
 | `-h` | `--help` | Displays help message and examples. |
 
 ---
@@ -62,6 +66,7 @@ The following files are intentionally excluded from version bump scripts:
 - `node_modules/**`, `dist/**`, `coverage/**` &mdash; Build and test artifacts
 - `docs/**` &mdash; Built documentation deployment artifacts
 - `sphinx_docs_build/landing/**` &mdash; Landing page and version matrix
+- `.github/workflows/auto_release_notes.md`, `tests/**` &mdash; Release notes template and unit test fixtures
 
 ---
 
@@ -69,11 +74,11 @@ The following files are intentionally excluded from version bump scripts:
 
 1. **Create a release branch or worktree**:
    ```bash
-   git checkout -b chore/bump-v2.5.0
+   git checkout -b chore/bump-v2026.12.15
    ```
 2. **Execute version bump with verification**:
    ```bash
-   ./release_tools/release.sh --verify 2.5.0
+   ./release_tools/release.sh --verify 2026.12.15
    ```
 3. **Inspect the git status and diff**:
    ```bash
@@ -81,8 +86,8 @@ The following files are intentionally excluded from version bump scripts:
    ```
 4. **Commit and push**:
    ```bash
-   git commit -am "chore: bump version to 2.5.0"
-   git push -u origin chore/bump-v2.5.0
+   git commit -am "chore: bump version to 2026.12.15"
+   git push -u origin chore/bump-v2026.12.15
    ```
 5. **Open Pull Request**:
    - Open a PR targeting `main`.

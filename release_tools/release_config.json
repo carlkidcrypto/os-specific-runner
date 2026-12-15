@@ -1,0 +1,17 @@
+{
+  "version_source": "package.json",
+  "excludes": [
+    ".github/workflows/auto_release_notes.md",
+    "tests/**"
+  ],
+  "semver_files": [
+    "README.rst",
+    "sphinx_docs_build/source/conf.py",
+    "sphinx_docs_build/source/software_requirements.rst"
+  ],
+  "extra_files": [],
+  "verify_commands": [
+    ["npm", "test", "--", "--silent"],
+    ["npm", "run", "build"]
+  ]
+}
