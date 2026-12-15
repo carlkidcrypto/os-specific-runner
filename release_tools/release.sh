@@ -47,10 +47,7 @@ if ENGINE=$(find_engine); then
     exit 0
 fi
 
-TMP_ENGINE=$(mktemp "${TMPDIR:-/tmp}/bump_version.XXXXXX.py")
-trap 'rm -f "$TMP_ENGINE"' EXIT
-curl -fsSL \
-    "https://raw.githubusercontent.com/carlkidcrypto/shared-workflows/${SHARED_WORKFLOWS_SHA}/scripts/bump_version.py" \
-    -o "$TMP_ENGINE"
-python3 "$TMP_ENGINE" --repo-root "$REPO_ROOT" "$@"
-run_post_verify "$@"
+printf 'Error: carlkidcrypto/shared-workflows/scripts/bump_version.py not found.\n' >&2
+printf 'Clone it next to this repo (%s/shared-workflows) or set SHARED_WORKFLOWS_DIR.\n' "$PARENT_DIR" >&2
+printf '  git clone https://github.com/carlkidcrypto/shared-workflows.git "%s/shared-workflows"\n' "$PARENT_DIR" >&2
+exit 1
