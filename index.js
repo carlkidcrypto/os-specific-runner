@@ -10,6 +10,16 @@ import { randomUUID } from 'crypto';
 
 import { formatShell, getTempWorkingDir, fileExtensions, builtInShells } from './lib.js';
 
+const PLATFORM_INPUTS = {
+    aix: ['aix', 'aixShell'],
+    darwin: ['macos', 'macosShell'],
+    freebsd: ['freebsd', 'freebsdShell'],
+    linux: ['linux', 'linuxShell'],
+    openbsd: ['openbsd', 'openbsdShell'],
+    sunos: ['sunos', 'sunosShell'],
+    win32: ['windows', 'windowsShell'],
+};
+
 /**
  * Main GitHub Action entry point. Reads the OS-specific command and shell
  * inputs, writes the command to a temp file, then executes it via the
@@ -18,42 +28,21 @@ import { formatShell, getTempWorkingDir, fileExtensions, builtInShells } from '.
  */
 async function body() {
     try {
-        let command = '';
-        let working_directory = getInput('working_directory');
-        let unformattedShell = '';
-
+        const working_directory = getInput('working_directory');
         const temp_working_directory = getTempWorkingDir(working_directory);
         await promises.mkdir(temp_working_directory, { recursive: true });
         let file = join(temp_working_directory, randomUUID());
 
         // https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#using-a-specific-shell
-
         const platform = _platform();
-        if (platform === 'aix') {
-            command = getInput('aix');
-            unformattedShell = getInput('aixShell');
-        } else if (platform === 'darwin') {
-            command = getInput('macos');
-            unformattedShell = getInput('macosShell');
-        } else if (platform === 'freebsd') {
-            command = getInput('freebsd');
-            unformattedShell = getInput('freebsdShell');
-        } else if (platform === 'linux') {
-            command = getInput('linux');
-            unformattedShell = getInput('linuxShell');
-        } else if (platform === 'openbsd') {
-            command = getInput('openbsd');
-            unformattedShell = getInput('openbsdShell');
-        } else if (platform === 'sunos') {
-            command = getInput('sunos');
-            unformattedShell = getInput('sunosShell');
-        } else if (platform === 'win32') {
-            command = getInput('windows');
-            unformattedShell = getInput('windowsShell');
-        } else {
+        const inputKeys = PLATFORM_INPUTS[platform];
+        if (!inputKeys) {
             setFailed('Unrecognized os ' + platform);
             return;
         }
+
+        const command = getInput(inputKeys[0]);
+        const unformattedShell = getInput(inputKeys[1]);
 
         const fileExtension = fileExtensions[unformattedShell] || '';
         file = file + fileExtension;
@@ -74,5 +63,5 @@ async function body() {
         setFailed(error.message);
     }
 }
-body();
+void body();
 

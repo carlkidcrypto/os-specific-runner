@@ -38,110 +38,57 @@ describe('getTempWorkingDir', () => {
 });
 
 describe('fileExtensions', () => {
-    test('cmd maps to .cmd', () => {
-        expect(fileExtensions['cmd']).toBe('.cmd');
-    });
-
-    test('pwsh maps to .ps1', () => {
-        expect(fileExtensions['pwsh']).toBe('.ps1');
-    });
-
-    test('powershell maps to .ps1', () => {
-        expect(fileExtensions['powershell']).toBe('.ps1');
-    });
-
-    test('bash has no file extension', () => {
-        expect(fileExtensions['bash']).toBeUndefined();
-    });
-
-    test('python maps to .py', () => {
-        expect(fileExtensions['python']).toBe('.py');
-    });
-
-    test('python3 maps to .py', () => {
-        expect(fileExtensions['python3']).toBe('.py');
+    test.each([
+        ['cmd', '.cmd'],
+        ['pwsh', '.ps1'],
+        ['powershell', '.ps1'],
+        ['bash', undefined],
+        ['python', '.py'],
+        ['python3', '.py'],
+    ])('%s maps to %s', (shell, expected) => {
+        expect(fileExtensions[shell]).toBe(expected);
     });
 });
 
 describe('builtInShells', () => {
-    test('bash template contains {0}', () => {
-        expect(builtInShells['bash']).toContain('{0}');
-    });
-
-    test('bash template formats correctly', () => {
-        expect(formatShell(builtInShells['bash'], '/tmp/script.sh'))
-            .toBe('bash --noprofile --norc -eo pipefail /tmp/script.sh');
-    });
-
-    test('pwsh template formats correctly', () => {
-        expect(formatShell(builtInShells['pwsh'], 'C:\\script.ps1'))
-            .toBe("pwsh -command \"& 'C:\\script.ps1'; if ((Test-Path -LiteralPath variable:\\LASTEXITCODE)) { exit $LASTEXITCODE }\"");
-    });
-
-    test('powershell template formats correctly', () => {
-        expect(formatShell(builtInShells['powershell'], 'C:\\script.ps1'))
-            .toBe("powershell -command \"& 'C:\\script.ps1'; if ((Test-Path -LiteralPath variable:\\LASTEXITCODE)) { exit $LASTEXITCODE }\"");
-    });
-
-    test('cmd template formats correctly', () => {
-        expect(formatShell(builtInShells['cmd'], 'C:\\script.cmd'))
-            .toBe('cmd.exe /D /E:ON /V:OFF /S /C "CALL "C:\\script.cmd""');
-    });
-
-    test('all shells have a template defined', () => {
+    test('all shells have a template containing {0}', () => {
         for (const shell of ['bash', 'pwsh', 'python', 'python3', 'sh', 'cmd', 'powershell', 'zsh']) {
-            expect(builtInShells[shell]).toBeDefined();
+            expect(builtInShells[shell]).toContain('{0}');
         }
     });
 
-    test('python template formats correctly', () => {
-        expect(formatShell(builtInShells['python'], '/tmp/script.py'))
-            .toBe('python /tmp/script.py');
-    });
-
-    test('python3 template formats correctly', () => {
-        expect(formatShell(builtInShells['python3'], '/tmp/script.py'))
-            .toBe('python3 /tmp/script.py');
-    });
-
-    test('sh template formats correctly', () => {
-        expect(formatShell(builtInShells['sh'], '/tmp/script.sh'))
-            .toBe('sh -e /tmp/script.sh');
-    });
-
-    test('zsh template formats correctly', () => {
-        expect(formatShell(builtInShells['zsh'], '/tmp/script.sh'))
-            .toBe('zsh -e /tmp/script.sh');
+    test.each([
+        ['bash', '/tmp/script.sh', 'bash --noprofile --norc -eo pipefail /tmp/script.sh'],
+        [
+            'pwsh',
+            'C:\\script.ps1',
+            "pwsh -command \"& 'C:\\script.ps1'; if ((Test-Path -LiteralPath variable:\\LASTEXITCODE)) { exit $LASTEXITCODE }\"",
+        ],
+        [
+            'powershell',
+            'C:\\script.ps1',
+            "powershell -command \"& 'C:\\script.ps1'; if ((Test-Path -LiteralPath variable:\\LASTEXITCODE)) { exit $LASTEXITCODE }\"",
+        ],
+        ['cmd', 'C:\\script.cmd', 'cmd.exe /D /E:ON /V:OFF /S /C "CALL "C:\\script.cmd""'],
+        ['python', '/tmp/script.py', 'python /tmp/script.py'],
+        ['python3', '/tmp/script.py', 'python3 /tmp/script.py'],
+        ['sh', '/tmp/script.sh', 'sh -e /tmp/script.sh'],
+        ['zsh', '/tmp/script.sh', 'zsh -e /tmp/script.sh'],
+    ])('%s template formats correctly', (shell, scriptPath, expected) => {
+        expect(formatShell(builtInShells[shell], scriptPath)).toBe(expected);
     });
 });
 
 describe('platform inputs and default shells', () => {
-    test('aix default shell is sh', () => {
-        // sh is universally available on AIX
-        expect(builtInShells['sh']).toBeDefined();
-    });
-
-    test('freebsd default shell is sh', () => {
-        expect(builtInShells['sh']).toBeDefined();
-    });
-
-    test('openbsd default shell is sh', () => {
-        expect(builtInShells['sh']).toBeDefined();
-    });
-
-    test('sunos default shell is sh', () => {
-        expect(builtInShells['sh']).toBeDefined();
-    });
-
-    test('linux default shell is bash', () => {
-        expect(builtInShells['bash']).toBeDefined();
-    });
-
-    test('macos default shell is zsh', () => {
-        expect(builtInShells['zsh']).toBeDefined();
-    });
-
-    test('windows default shell is pwsh', () => {
-        expect(builtInShells['pwsh']).toBeDefined();
+    test.each([
+        ['aix', 'sh'],
+        ['freebsd', 'sh'],
+        ['openbsd', 'sh'],
+        ['sunos', 'sh'],
+        ['linux', 'bash'],
+        ['macos', 'zsh'],
+        ['windows', 'pwsh'],
+    ])('%s default shell (%s) is defined', (_platform, shell) => {
+        expect(builtInShells[shell]).toBeDefined();
     });
 });
