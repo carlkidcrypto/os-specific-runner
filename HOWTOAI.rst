@@ -6,7 +6,7 @@ How to Use AI with os-specific-runner
 .. note::
 
    For where ecosystem agents, shared skills, and reusable workflows live, see
-   `.github/README.md <.github/README.md>`_. For Copilot instructions, see
+   `.github/AI_TOOLING.md <.github/AI_TOOLING.md>`_. For Copilot instructions, see
    `.github/copilot-instructions.md <.github/copilot-instructions.md>`_.
 
 ``os-specific-runner`` is a focused, single-purpose GitHub Action written in JavaScript
