@@ -179,7 +179,7 @@ Quick Setup
 JavaScript / Node.js Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Recommended VS Code ``settings.json`` additions:**
+**Recommended VS Code** ``settings.json`` **additions:**
 
 .. code-block:: json
 
@@ -241,12 +241,12 @@ The action has three source files that each play a distinct role:
    dist/index.js       ← single-file bundle produced by `ncc build index.js -m`
                          (this is what GitHub Actions actually runs)
 
-**``action.yml``** is the contract between the action and its callers. It names every
-input (``linux``, ``macos``, ``windows``, ``linuxShell``, ``macosShell``,
-``windowsShell``, ``working_directory``), sets defaults, and points the runtime at
-``dist/index.js``.
+``action.yml`` is the contract between the action and its callers. It names every
+input (``linux``, ``macos``, ``windows``, ``aix``, ``freebsd``, ``openbsd``,
+``sunos``, their matching ``*Shell`` overrides, and ``working_directory``), sets
+defaults, and points the runtime at ``dist/index.js``.
 
-**``lib.js``** is intentionally free of side-effects so it is easy to unit-test in
+``lib.js`` is intentionally free of side-effects so it is easy to unit-test in
 isolation. All logic that can be expressed as a pure function lives here:
 
 * ``formatShell(template, ...args)`` — replaces ``{0}``, ``{1}`` … placeholders in
@@ -258,7 +258,7 @@ isolation. All logic that can be expressed as a pure function lives here:
 * ``builtInShells`` — maps shell names to their invocation templates
   (e.g. ``bash`` → ``'bash --noprofile --norc -eo pipefail {0}'``).
 
-**``index.js``** ties everything together at runtime:
+``index.js`` ties everything together at runtime:
 
 1. Read ``working_directory`` input and create the temp directory.
 2. Detect the OS with ``os.platform()`` (``'linux'``, ``'darwin'``, ``'win32'``, ``'aix'``, ``'freebsd'``, ``'openbsd'``, ``'sunos'``).
@@ -294,7 +294,7 @@ Read ``lib.js`` and ask AI: *"Following the pattern of the existing entries in*
 ``fish`` *shell? Fish scripts have no standard extension and the invocation is*
 ``fish <file>``."*
 
-**Step 2 — Draft the change in ``lib.js``**
+**Step 2 — Draft the change in** ``lib.js``
 
 AI should produce something like the following additions:
 
@@ -308,7 +308,7 @@ AI should produce something like the following additions:
 
 Verify the template contains ``{0}`` and matches the pattern of ``sh: 'sh -e {0}'``.
 
-**Step 3 — Add a Jest test in ``tests/index.test.js``**
+**Step 3 — Add a Jest test in** ``tests/index.test.js``
 
 .. code-block:: javascript
 
@@ -321,7 +321,7 @@ Verify the template contains ``{0}`` and matches the pattern of ``sh: 'sh -e {0}
        expect(fileExtensions['fish']).toBeUndefined();
    });
 
-**Step 4 — Update ``action.yml`` documentation comments** (if you are documenting
+**Step 4 — Update** ``action.yml`` **documentation comments** (if you are documenting
 supported shells in a comment block) and update ``README.rst`` to list ``fish`` under
 the supported shells table.
 
@@ -384,7 +384,7 @@ If the implementation is wrong, fix ``getTempWorkingDir`` in ``lib.js``.
 Example 3: Adding a New Action Input (``timeout``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Step 1 — Define the input in ``action.yml``**
+**Step 1 — Define the input in** ``action.yml``
 
 Ask AI: *"Add an optional* ``timeout`` *input to this* ``action.yml`` *that accepts a
 number of seconds, defaults to empty string (meaning no timeout), and has a clear
@@ -401,7 +401,7 @@ Expected AI output to add under ``inputs:``:
      required: false
      default: ""
 
-**Step 2 — Read the input in ``index.js``**
+**Step 2 — Read the input in** ``index.js``
 
 Ask AI: *"Show me where in* ``index.js`` *I should read the new* ``timeout`` *input
 using* ``getInput('timeout')``, *parse it as an integer, and pass it to*

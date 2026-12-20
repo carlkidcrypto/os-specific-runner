@@ -61,7 +61,7 @@ How to Support This Project
 About
 =====
 
-A GitHub Action that runs a different shell command depending on which OS the runner is using. The platform is detected via Node.js ```os.platform()`` <https://nodejs.org/api/os.html#osplatform>`_. Seven platforms are supported (``linux``, ``macos``, ``windows``, ``aix``, ``freebsd``, ``openbsd``, ``sunos``); on any other platform reported by Node.js the action fails with ``Unrecognized os <platform>``.
+A GitHub Action that runs a different shell command depending on which OS the runner is using. The platform is detected via Node.js `os.platform() <https://nodejs.org/api/os.html#osplatform>`_. Seven platforms are supported (``linux``, ``macos``, ``windows``, ``aix``, ``freebsd``, ``openbsd``, ``sunos``); on any other platform reported by Node.js the action fails with ``Unrecognized os <platform>``.
 
 .. code-block:: yaml
 
@@ -367,7 +367,7 @@ Setup Environment
 .. code-block:: pwsh
 
    npm install -g npm@11.17.0
-   npm install -g @vercel/ncc@0.45.0
+   npm install -g @vercel/ncc@0.45.1
    npm install
 
 Update lock file
@@ -389,7 +389,7 @@ Rebuild the compiled ``dist/index.js`` bundle after changing ``index.js`` or ``l
 Clean lock file and reinstall dependencies
 ------------------------------------------
 
-.. code-block:: pwsh
+.. code-block:: bash
 
    rm -rf node_modules package-lock.json && npm install && npm test && npm run build
 
