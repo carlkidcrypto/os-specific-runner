@@ -1,74 +1,74 @@
 name: "OS specific runner"
-description: "Run a command based on the OS."
+description: "Run an OS-specific shell command or script across Linux, macOS, Windows, AIX, FreeBSD, OpenBSD, and SunOS."
 author: carlkidcrypto
 inputs:
   aix:
-    description: "Shell command to run on AIX"
+    description: "Shell command or multi-line script to run on AIX"
     required: false
     default: 'echo "No command specified for aix"'
 
   freebsd:
-    description: "Shell command to run on FreeBSD"
+    description: "Shell command or multi-line script to run on FreeBSD"
     required: false
     default: 'echo "No command specified for freebsd"'
 
   linux:
-    description: "Shell command to run on Linux"
+    description: "Shell command or multi-line script to run on Linux"
     required: false
     default: 'echo "No command specified for linux"'
 
   macos:
-    description: "Shell command to run on macOS"
+    description: "Shell command or multi-line script to run on macOS"
     required: false
     default: 'echo "No command specified for macos"'
 
   openbsd:
-    description: "Shell command to run on OpenBSD"
+    description: "Shell command or multi-line script to run on OpenBSD"
     required: false
     default: 'echo "No command specified for openbsd"'
 
   sunos:
-    description: "Shell command to run on SunOS"
+    description: "Shell command or multi-line script to run on SunOS"
     required: false
     default: 'echo "No command specified for sunos"'
 
   windows:
-    description: "Shell command to run on Windows"
+    description: "Shell command or multi-line script to run on Windows"
     required: false
     default: 'echo "No command specified for windows"'
 
   aixShell:
-    description: "Shell to use on AIX (e.g. sh, bash, python, python3)"
+    description: "Shell to use on AIX (built-in: sh, bash, zsh, python, python3; or a custom template containing {0})"
     required: false
     default: "sh"
 
   freebsdShell:
-    description: "Shell to use on FreeBSD (e.g. sh, bash, python, python3)"
+    description: "Shell to use on FreeBSD (built-in: sh, bash, zsh, python, python3; or a custom template containing {0})"
     required: false
     default: "sh"
 
   linuxShell:
-    description: "Shell to use on Linux (e.g. bash, sh, python, python3)"
+    description: "Shell to use on Linux (built-in: bash, sh, zsh, pwsh, python, python3; or a custom template containing {0})"
     required: false
     default: "bash"
 
   macosShell:
-    description: "Shell to use on macOS (e.g. zsh, bash, python, python3)"
+    description: "Shell to use on macOS (built-in: zsh, bash, sh, pwsh, python, python3; or a custom template containing {0})"
     required: false
     default: "zsh"
 
   openbsdShell:
-    description: "Shell to use on OpenBSD (e.g. sh, bash, python, python3)"
+    description: "Shell to use on OpenBSD (built-in: sh, bash, zsh, python, python3; or a custom template containing {0})"
     required: false
     default: "sh"
 
   sunosShell:
-    description: "Shell to use on SunOS (e.g. sh, bash, python, python3)"
+    description: "Shell to use on SunOS (built-in: sh, bash, zsh, python, python3; or a custom template containing {0})"
     required: false
     default: "sh"
 
   windowsShell:
-    description: "Shell to use on Windows (e.g. pwsh, powershell, cmd, python, python3)"
+    description: "Shell to use on Windows (built-in: pwsh, powershell, cmd, bash, python, python3; or a custom template containing {0})"
     required: false
     default: "pwsh"
 
