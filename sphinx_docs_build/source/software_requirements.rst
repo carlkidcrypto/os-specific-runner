@@ -251,29 +251,31 @@ Ubuntu, macOS, and Windows runners for pushes to ``main`` and pull requests that
 source code, dependencies, test suites, or workflow definitions (using path filters to conserve
 runner resources on documentation-only changes).
 
-[CICD-02] All GitHub Actions CI/CD workflows shall enforce concurrency groups scoped to the workflow
-name (``group: ${{ github.workflow }}``) with ``cancel-in-progress: true`` to eliminate redundant
-runs and prevent runner queue congestion.
+[CICD-02] GitHub Actions CI/CD workflows that configure concurrency groups shall scope them to the
+workflow and/or ref (cancelling redundant pull request runs where appropriate, while serializing
+release and changelog workflows such as ``auto_change_log.yml`` with ``cancel-in-progress: false``)
+to prevent runner queue congestion without interrupting release automation.
 
-[CICD-03] The repository shall implement automated agentic workflows powered by GitHub Agentic
-Workflows (``gh-aw``), compiled with ``gh aw compile --actionlint``:
+[CICD-03] The repository shall implement automated maintenance and agentic workflows:
 
-* **Smart Changelog Updates** (``auto_change_log.md``): Generates and updates ``CHANGELOG.md`` from
-  git tags using ``git-chglog`` upon release publication.
-* **Auto Update Release Notes** (``auto_release_notes.md``): Automatically compiles structured,
-  categorized release notes grouped by theme (features, bug fixes, docs, maintenance) when releases
-  are published.
-* **Coverage Autofix** (``coverage_autofix_every_3_days.md``): Runs scheduled test coverage audits
-  every 3 days and opens draft pull requests proposing minimal test coverage fixes.
-* **Documentation Continuous Improvement**
-  (``docs_continuous_improvement.md``): Runs scheduled documentation reviews
-  and proposes focused improvements, operating with explicit network firewall
-  permissions (``network.allowed``).
+* **Update Changelog** (``auto_change_log.yml``): Reusable GitHub Actions workflow
+  (``carlkidcrypto/shared-workflows/.github/workflows/reusable_auto_changelog.yml``) that generates
+  and updates ``CHANGELOG.md`` from git tags using ``git-chglog`` upon release publication.
+* **Auto Update Release Notes** (``auto_release_notes.md``): GitHub Agentic Workflow (``gh-aw``,
+  compiled with ``gh aw compile --actionlint``) that compiles structured, categorized release notes
+  grouped by theme (features, bug fixes, docs, maintenance) when releases are published.
+* **Coverage Autofix** (``coverage_autofix_every_3_days.md``): GitHub Agentic Workflow (``gh-aw``)
+  that runs scheduled test coverage audits every 3 days and opens draft pull requests proposing
+  minimal test coverage fixes.
+* **Documentation Continuous Improvement** (``docs_continuous_improvement.md``): GitHub Agentic
+  Workflow (``gh-aw``) that runs scheduled documentation reviews and proposes focused improvements,
+  operating with explicit network firewall permissions (``network.allowed``).
 
 [CICD-04] Documentation publication upon release shall be automated via Pull Request creation
 (``peter-evans/create-pull-request``) targeting the ``main`` branch with automated merge capability.
 
 [CICD-05] The package versioning and release automation shall follow SemVer-compliant
-Calendar Versioning (CalSemVer) using ``YYYY.M.D`` for stable releases and ``YYYY.M.D-N`` for
-pre-releases, omitting leading zeroes in date components to guarantee compatibility with SemVer 2.0.0
-and npm registry publication requirements.
+Calendar Versioning (CalSemVer) using ``YYYY.M.D`` for stable releases and
+``YYYY.M.D-<prerelease>.<N>`` (for example, ``2026.12.16-beta.0``) for pre-releases, omitting
+leading zeroes in date components to guarantee compatibility with SemVer 2.0.0 and npm registry
+publication requirements.
