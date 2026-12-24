@@ -10,6 +10,11 @@ import { randomUUID } from 'crypto';
 
 import { formatShell, getTempWorkingDir, fileExtensions, builtInShells } from './lib.js';
 
+/**
+ * Maps Node.js `os.platform()` return values to `[commandInput, shellInput]`
+ * action input name pairs defined in `action.yml`.
+ * @type {Object.<string, Array.<string>>}
+ */
 const PLATFORM_INPUTS = {
     aix: ['aix', 'aixShell'],
     darwin: ['macos', 'macosShell'],
@@ -22,9 +27,14 @@ const PLATFORM_INPUTS = {
 
 /**
  * Main GitHub Action entry point. Reads the OS-specific command and shell
- * inputs, writes the command to a temp file, then executes it via the
- * configured shell.
- * @returns {Promise<void>}
+ * inputs, writes the command to a temporary script file, and executes it via
+ * the configured shell.
+ *
+ * Reports failures via `@actions/core.setFailed` when the host platform is
+ * unrecognized, the executed command returns a non-zero exit code, or an
+ * unexpected filesystem/process error occurs.
+ *
+ * @returns {Promise<void>} Resolves once execution completes or fails cleanly.
  */
 async function body() {
     try {
@@ -33,7 +43,6 @@ async function body() {
         await promises.mkdir(temp_working_directory, { recursive: true });
         let file = join(temp_working_directory, randomUUID());
 
-        // https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#using-a-specific-shell
         const platform = _platform();
         const inputKeys = PLATFORM_INPUTS[platform];
         if (!inputKeys) {
@@ -47,6 +56,7 @@ async function body() {
         const fileExtension = fileExtensions[unformattedShell] || '';
         file = file + fileExtension;
 
+        // https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#using-a-specific-shell
         const shellTemplate = builtInShells[unformattedShell] || unformattedShell;
         const formattedShell = formatShell(shellTemplate, file);
 
@@ -64,4 +74,3 @@ async function body() {
     }
 }
 void body();
-
