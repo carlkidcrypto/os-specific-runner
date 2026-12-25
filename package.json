@@ -50,7 +50,7 @@
     "@vercel/ncc": "^0.45.1"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.7",
+    "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
     "babel-jest": "^30.5.2",
     "jest": "^30.5.2"
