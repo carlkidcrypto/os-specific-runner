@@ -50,7 +50,7 @@ jobs:
         run: npm test
 
       - name: Upload coverage to Codecov
-        uses: carlkidcrypto/shared-workflows/actions/upload-codecov@8253c5e0523d24977a78b9686525c50c2259d05c
+        uses: carlkidcrypto/shared-workflows/actions/upload-codecov@e81b0e5715f292f1345242a415aa4da1e4a95899
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: ${{ matrix.os }}
