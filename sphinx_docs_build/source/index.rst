@@ -16,7 +16,7 @@ per platform:
 .. code-block:: yaml
 
     - name: Run OS-specific command
-      uses: carlkidcrypto/os-specific-runner@v2026.12.16-beta.0
+      uses: carlkidcrypto/os-specific-runner@v2026.12.29-alpha.0
       with:
         linux: echo "Hello from Linux"
         macos: echo "Hello from macOS"
@@ -29,7 +29,7 @@ Each platform also accepts a ``*Shell`` input that selects the interpreter:
 .. code-block:: yaml
 
     - name: Run Python on Linux
-      uses: carlkidcrypto/os-specific-runner@v2026.12.16-beta.0
+      uses: carlkidcrypto/os-specific-runner@v2026.12.29-alpha.0
       with:
         linux: |
           print("Hello from Python on Linux!")
@@ -51,7 +51,7 @@ empty to use the default scratch directory
 .. code-block:: yaml
 
     - name: Write temporary script to a custom scratch subdirectory
-      uses: carlkidcrypto/os-specific-runner@v2026.12.16-beta.0
+      uses: carlkidcrypto/os-specific-runner@v2026.12.29-alpha.0
       with:
         linux: echo "Temporary script stored under <tmpdir>/my_project"
         working_directory: my_project
