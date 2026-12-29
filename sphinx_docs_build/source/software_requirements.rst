@@ -232,7 +232,7 @@ and ``lib.js`` using ``sphinx-js`` and ``jsdoc``.
 compiling Sphinx documentation with ``-W`` (treating all warnings as fatal errors).
 
 [DOCS-04] The documentation system shall maintain versioned documentation archives for each
-published release tag (e.g. ``docs/html_v2026.12.16-beta.0/``), served alongside latest development
+published release tag (e.g. ``docs/html_v2026.12.29-alpha.0/``), served alongside latest development
 documentation via GitHub Pages.
 
 [DOCS-05] The documentation system shall maintain an automated version-selector landing page
@@ -276,6 +276,6 @@ to prevent runner queue congestion without interrupting release automation.
 
 [CICD-05] The package versioning and release automation shall follow SemVer-compliant
 Calendar Versioning (CalSemVer) using ``YYYY.M.D`` for stable releases and
-``YYYY.M.D-<prerelease>.<N>`` (for example, ``2026.12.16-beta.0``) for pre-releases, omitting
+``YYYY.M.D-<prerelease>.<N>`` (for example, ``2026.12.29-alpha.0``) for pre-releases, omitting
 leading zeroes in date components to guarantee compatibility with SemVer 2.0.0 and npm registry
 publication requirements.
