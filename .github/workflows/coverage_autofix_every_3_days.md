@@ -23,6 +23,7 @@ model: sonnet
 network:
   allowed: [defaults, node]
 tools:
+  github: false
   edit:
   bash: true
 imports:
