@@ -59,7 +59,10 @@ empty to use the default scratch directory
 Supported Platforms and Default Shells
 --------------------------------------
 The action detects the host platform via Node.js ``os.platform()`` and selects
-the matching command and shell inputs:
+the matching command and shell inputs. When a command input is omitted for a
+supported platform, it defaults to ``echo "No command specified for <os>"``.
+If ``os.platform()`` returns any other value, the step fails immediately with
+``Unrecognized os <platform>``.
 
 .. list-table::
    :header-rows: 1
@@ -112,31 +115,41 @@ The following built-in shells are available out of the box:
 
 .. list-table::
    :header-rows: 1
-   :widths: 15 85
+   :widths: 15 15 70
 
    * - Shell name
+     - Temp file extension
      - Command template
    * - ``bash``
+     - *(none)*
      - ``bash --noprofile --norc -eo pipefail {0}``
    * - ``sh``
+     - *(none)*
      - ``sh -e {0}``
    * - ``zsh``
+     - *(none)*
      - ``zsh -e {0}``
    * - ``pwsh``
+     - ``.ps1``
      - ``pwsh -command "& '{0}'; if ((Test-Path -LiteralPath variable:\LASTEXITCODE)) { exit $LASTEXITCODE }"``
    * - ``powershell``
+     - ``.ps1``
      - ``powershell -command "& '{0}'; if ((Test-Path -LiteralPath variable:\LASTEXITCODE)) { exit $LASTEXITCODE }"``
    * - ``cmd``
+     - ``.cmd``
      - ``cmd.exe /D /E:ON /V:OFF /S /C "CALL "{0}""``
    * - ``python``
+     - ``.py``
      - ``python {0}``
    * - ``python3``
+     - ``.py``
      - ``python3 {0}``
 
 You may also pass any custom shell command string as the ``*Shell`` input
-value. It is treated as a template just like the built-in shells above, so
-include a ``{0}`` placeholder where the temporary script file path should be
-substituted (e.g. ``fish {0}``).
+value. It is treated as a template just like the built-in shells above (with no
+file extension appended to the temporary script), so include a ``{0}``
+placeholder where the temporary script file path should be substituted (e.g.
+``fish {0}``).
 
 For general project information and the full list of action inputs, see the
 `GitHub repository <https://github.com/carlkidcrypto/os-specific-runner>`_.
