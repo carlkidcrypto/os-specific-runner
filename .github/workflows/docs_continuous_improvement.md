@@ -16,7 +16,6 @@ network:
   allowed: [defaults, github, node, "github.community"]
 imports:
   - carlkidcrypto/shared-workflows/shared/docs-continuous-improvement-core.md@f28e00b87100cb559f0d890f66eeca8c5e347b1c
-  - carlkidcrypto/shared-workflows/shared/pr-preflight-checklist.md@f28e00b87100cb559f0d890f66eeca8c5e347b1c
 tools:
   github: false
   edit:
@@ -25,9 +24,7 @@ steps:
   - name: Pre-fetch and run docs audit
     run: |
       mkdir -p /tmp/gh-aw/agent
-      if [ -f ".github/scripts/audit_docs.py" ]; then
-        cp .github/scripts/audit_docs.py /tmp/gh-aw/agent/audit_docs.py
-      elif ! curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
+      if ! curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors \
         "https://raw.githubusercontent.com/carlkidcrypto/shared-workflows/75599aad2a535029909b7e47909b9a53e7e028c3/scripts/audit_docs.py" \
         -o /tmp/gh-aw/agent/audit_docs.py; then
         rm -f /tmp/gh-aw/agent/audit_docs.py
