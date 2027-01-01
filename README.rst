@@ -131,25 +131,25 @@ script file path (e.g. ``fish {0}``).
      - Available choices
    * - ``linuxShell``
      - ``bash``
-     - ``bash``, ``sh``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``bash``, ``sh``, ``zsh``, ``pwsh``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``macosShell``
      - ``zsh``
-     - ``zsh``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``zsh``, ``bash``, ``sh``, ``pwsh``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``windowsShell``
      - ``pwsh``
-     - ``pwsh``, ``powershell``, ``cmd``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``pwsh``, ``powershell``, ``cmd``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``aixShell``
      - ``sh``
-     - ``sh``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``sh``, ``bash``, ``zsh``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``freebsdShell``
      - ``sh``
-     - ``sh``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``sh``, ``bash``, ``zsh``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``openbsdShell``
      - ``sh``
-     - ``sh``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``sh``, ``bash``, ``zsh``, ``python``, ``python3``, or a custom ``{0}`` template
    * - ``sunosShell``
      - ``sh``
-     - ``sh``, ``bash``, ``python``, ``python3``, or a custom ``{0}`` template
+     - ``sh``, ``bash``, ``zsh``, ``python``, ``python3``, or a custom ``{0}`` template
 
 **Built-in shell templates** (expanded automatically when you use one of these names):
 
@@ -157,25 +157,34 @@ script file path (e.g. ``fish {0}``).
    :header-rows: 1
 
    * - Shell name
+     - Temp file extension
      - Expanded template
    * - ``bash``
+     - *(none)*
      - ``bash --noprofile --norc -eo pipefail {0}``
    * - ``sh``
+     - *(none)*
      - ``sh -e {0}``
    * - ``zsh``
+     - *(none)*
      - ``zsh -e {0}``
    * - ``pwsh``
+     - ``.ps1``
      - ``pwsh -command "& '{0}'; if ((Test-Path -LiteralPath variable:\LASTEXITCODE)) { exit $LASTEXITCODE }"``
    * - ``powershell``
+     - ``.ps1``
      - ``powershell -command "& '{0}'; if ((Test-Path -LiteralPath variable:\LASTEXITCODE)) { exit $LASTEXITCODE }"``
    * - ``cmd``
+     - ``.cmd``
      - ``cmd.exe /D /E:ON /V:OFF /S /C "CALL "{0}""``
    * - ``python``
+     - ``.py``
      - ``python {0}``
    * - ``python3``
+     - ``.py``
      - ``python3 {0}``
 
-Any other value is passed through as a raw shell command string.
+Any other value is passed through as a raw shell command template (with no file extension appended).
 
 Other inputs
 ------------
@@ -274,7 +283,7 @@ from a specific path in your repository, ``cd`` into it yourself:
 
 .. code-block:: yaml
 
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - uses: carlkidcrypto/os-specific-runner@v2026.12.29-alpha.0
       with:
@@ -322,9 +331,9 @@ A realistic workflow that checks out code, installs Node.js, and runs OS-specifi
            os: ["ubuntu-latest", "windows-latest", "macos-latest"]
 
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
 
-         - uses: actions/setup-node@v4
+         - uses: actions/setup-node@v7
            with:
              node-version: '24'
 
@@ -402,7 +411,7 @@ Unit tests run locally with:
 
    npm test
 
-Integration tests and unit tests also run as workflows. See ``unit_tests.yml`` and ``integration_tests.yml`` for more information.
+Integration tests and unit tests also run as workflows. See ``.github/workflows/unit_tests.yml`` and ``.github/workflows/integration_tests.yml`` for more information.
 
 Star History
 ------------
